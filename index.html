@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>職籃成軍第一年成本｜母集團簡報</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0E1B33; --muted:#5E6B80; --sky:#3AAEF5; --deep:#0A6EBD; --tint:#EAF6FE; --mid:#BFE3FB;
+  --navy:#16305C; --sky2:#7CC8F8; --line:#DCE7F0; --white:#FFFFFF;
+  --cjk:'Noto Sans TC','Microsoft JhengHei','PingFang TC',sans-serif;
+  --num:Arial,'Helvetica Neue',var(--cjk);
+}
+*{box-sizing:border-box;margin:0;}
+html,body{height:100%;}
+body{background:#0B1630;font-family:var(--cjk);color:var(--ink);overflow:hidden;-webkit-font-smoothing:antialiased;}
+.viewport{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;}
+.stage{position:relative;width:1920px;height:1080px;flex:none;transform-origin:center center;}
+.slide{position:absolute;inset:0;background:var(--white);overflow:hidden;opacity:0;visibility:hidden;transform:translateX(40px);transition:opacity .5s ease,transform .5s ease,visibility 0s .5s;border-radius:6px;}
+.slide.on{opacity:1;visibility:visible;transform:none;transition:opacity .5s ease,transform .5s ease;}
+.slide.prev{transform:translateX(-40px);}
+
+/* chrome common to content slides */
+.wm{position:absolute;right:-30px;top:-137px;width:396px;height:396px;}
+.eyebrow{position:absolute;left:86px;top:58px;display:flex;align-items:center;gap:14px;font-size:28px;font-weight:700;color:var(--deep);}
+.eyebrow svg{width:40px;height:40px;}
+.title{position:absolute;left:86px;top:115px;font-size:60px;font-weight:900;line-height:1.2;letter-spacing:.01em;}
+.foot{position:absolute;left:86px;right:86px;bottom:52px;display:flex;justify-content:space-between;font-size:20px;color:var(--muted);}
+.foot .pg{font-family:var(--num);}
+.body{position:absolute;left:86px;right:86px;top:266px;bottom:115px;}
+
+/* atoms */
+.card{border-radius:26px;position:relative;}
+.c-tint{background:var(--tint);} .c-sky{background:var(--sky);} .c-deep{background:var(--deep);color:#fff;} .c-navy{background:var(--navy);color:#fff;} .c-mid{background:var(--mid);} .c-white{background:#fff;}
+.pill{display:inline-flex;align-items:center;justify-content:center;height:48px;padding:0 24px;border-radius:24px;font-size:22px;font-weight:700;white-space:nowrap;}
+.num{font-family:var(--num);font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:-.01em;}
+
+/* animations */
+.a{opacity:0;transform:translateY(26px);}
+.slide.on .a{animation:up .7s cubic-bezier(.2,.7,.2,1) forwards;animation-delay:var(--d,0s);}
+@keyframes up{to{opacity:1;transform:none;}}
+.slide.on .pop{animation:pop .6s cubic-bezier(.3,1.5,.5,1) both;animation-delay:var(--d,0s);}
+@keyframes pop{from{opacity:0;transform:scale(.6);}to{opacity:1;transform:scale(1);}}
+.bar{transform-origin:left center;transform:scaleX(0);}
+.slide.on .bar{animation:grow 1s cubic-bezier(.2,.7,.2,1) forwards;animation-delay:var(--d,0s);}
+@keyframes grow{to{transform:scaleX(1);}}
+.draw{stroke-dasharray:1;stroke-dashoffset:1;}
+.slide.on .draw{animation:draw 1.6s ease-out forwards;animation-delay:var(--d,0s);}
+@keyframes draw{to{stroke-dashoffset:0;}}
+.float{animation:float 3.2s ease-in-out infinite;}
+@keyframes float{0%,100%{transform:translateY(0) rotate(0);}50%{transform:translateY(-18px) rotate(10deg);}}
+.slide.on .spin{animation:spin 1.2s cubic-bezier(.2,.7,.2,1) both;}
+@keyframes spin{from{transform:rotate(-200deg) scale(.6);opacity:0;}to{transform:none;opacity:1;}}
+
+/* ---------- cover ---------- */
+.cover-main{position:absolute;left:86px;top:86px;width:1138px;height:908px;background:var(--sky);border-radius:30px;overflow:hidden;}
+.cover-main .court{position:absolute;left:346px;bottom:0;width:778px;height:620px;}
+.cover-eyebrow{position:absolute;left:72px;top:72px;font-size:36px;font-weight:700;color:var(--navy);}
+.cover-title{position:absolute;left:72px;top:230px;font-size:108px;font-weight:900;line-height:1.18;color:var(--ink);}
+.cover-date{position:absolute;left:72px;bottom:80px;font-family:var(--num);font-size:36px;color:var(--navy);}
+.tile{position:absolute;border-radius:30px;overflow:hidden;}
+.t1{left:1253px;top:86px;width:581px;height:490px;background:var(--tint);display:flex;align-items:center;justify-content:center;}
+.t1 svg{width:288px;height:288px;}
+.t2{left:1253px;top:605px;width:276px;height:389px;background:var(--navy);}
+.t3{left:1558px;top:605px;width:276px;height:389px;background:var(--mid);}
+.dot{position:absolute;border-radius:50%;}
+
+/* ---------- s2 ---------- */
+.ver{position:absolute;top:0;width:859px;height:446px;padding:50px 58px;}
+.ver .lab{font-size:30px;font-weight:700;}
+.ver .big{display:flex;align-items:baseline;gap:18px;margin-top:26px;}
+.ver .big .num{font-size:132px;line-height:1;}
+.ver .big span:last-child{font-size:30px;}
+.ver .desc{margin-top:34px;font-size:24px;line-height:1.6;}
+.note2{position:absolute;left:0;right:0;top:475px;bottom:0;padding:0 58px;display:flex;flex-direction:column;justify-content:center;gap:10px;font-size:32px;line-height:1.5;}
+
+/* ---------- s3 ---------- */
+.donut-card{position:absolute;left:0;top:0;width:1094px;height:699px;}
+.donut{position:absolute;left:30px;top:58px;width:533px;height:533px;}
+.donut circle{fill:none;stroke-width:62;}
+.donut-center{position:absolute;left:30px;top:58px;width:533px;height:533px;display:flex;flex-direction:column;align-items:center;justify-content:center;}
+.donut-center .num{font-size:60px;}
+.donut-center span:last-child{font-size:22px;color:var(--muted);}
+.legend{position:absolute;left:598px;top:40px;width:460px;}
+.legend h4{font-size:24px;font-weight:700;color:var(--deep);margin-bottom:22px;}
+.lrow{display:grid;grid-template-columns:30px 1fr auto;align-items:center;column-gap:18px;margin-bottom:22px;}
+.lrow i{width:28px;height:28px;border-radius:50%;}
+.lrow b{font-size:26px;display:block;}
+.lrow small{font-size:22px;color:var(--muted);}
+.lrow .num{font-size:40px;color:var(--deep);}
+.stat{position:absolute;left:1130px;width:617px;height:335px;padding:36px 50px;}
+.stat .num{font-size:68px;line-height:1.1;}
+.stat p{font-size:24px;line-height:1.6;margin-top:18px;}
+
+/* ---------- s4 ---------- */
+.vt{position:absolute;left:0;top:0;width:1747px;height:518px;padding:30px 28px;}
+.vt-head,.vt-row{display:grid;grid-template-columns:374px 180px 195px 1fr;align-items:center;column-gap:20px;padding:0 30px;}
+.vt-head{height:44px;font-size:22px;font-weight:700;color:var(--muted);}
+.vt-head .lg{display:flex;gap:28px;justify-content:flex-start;}
+.vt-head .lg span{display:inline-flex;align-items:center;gap:8px;}
+.vt-head .lg i{width:20px;height:20px;border-radius:50%;}
+.vt-row{height:72px;background:#fff;border-radius:16px;margin-top:12px;font-size:26px;}
+.vt-row .r{text-align:right;}
+.vt-row .nm{font-weight:700;display:flex;align-items:center;gap:16px;}
+.vt-row.muted{color:var(--muted);}
+.vt-row.muted .nm{font-weight:400;}
+.tagp{height:38px;padding:0 16px;font-size:20px;border-radius:19px;}
+.bars2{display:flex;flex-direction:column;gap:7px;}
+.bline{display:flex;align-items:center;gap:12px;}
+.bline .bar{height:20px;border-radius:10px;}
+.bline .num{font-size:20px;}
+.gap{position:absolute;left:0;top:547px;width:547px;height:152px;padding:22px 42px;}
+.gap .num{font-size:52px;line-height:1.1;}
+.gap p{font-size:24px;color:var(--mid);margin-top:8px;}
+.caution{position:absolute;left:576px;right:0;top:547px;height:152px;display:flex;align-items:center;gap:32px;padding:0 42px;font-size:24px;line-height:1.55;}
+
+/* ---------- s5 ---------- */
+.delta{position:absolute;left:0;top:0;width:634px;height:699px;padding:58px 50px;}
+.delta .num{font-size:132px;line-height:1.05;}
+.delta .unit{font-size:32px;font-weight:700;color:var(--mid);margin-top:10px;}
+.delta p{font-size:28px;line-height:1.7;margin-top:60px;}
+.drv{position:absolute;left:662px;top:0;right:0;height:699px;padding:40px 50px;}
+.drv-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:34px;}
+.drv-head h4{font-size:26px;font-weight:700;color:var(--deep);}
+.drow{display:grid;grid-template-columns:200px 1fr;align-items:center;column-gap:18px;margin-bottom:22px;}
+.drow span{font-size:24px;text-align:right;}
+.drow .dtrack{display:flex;align-items:center;gap:12px;}
+.drow .bar{height:44px;border-radius:8px;}
+.drow .num{font-size:24px;}
+.drv .cap{font-size:24px;color:var(--muted);line-height:1.6;margin-top:24px;}
+
+/* ---------- s6 ---------- */
+.risks{position:absolute;inset:0;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(2,1fr);gap:29px;}
+.risk{padding:44px 44px;}
+.risk h4{font-size:34px;font-weight:900;margin:28px 0 14px;}
+.risk p{font-size:24px;line-height:1.65;}
+
+/* ---------- s7 ---------- */
+.track{position:absolute;left:245px;top:36px;width:1420px;height:6px;}
+.track .bar{width:100%;height:100%;background:var(--mid);border-radius:3px;}
+.phases{position:absolute;left:0;right:0;top:0;display:grid;grid-template-columns:repeat(5,1fr);gap:28px;}
+.phase{display:flex;flex-direction:column;align-items:stretch;}
+.phase .stepdot{align-self:center;width:72px;height:72px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:var(--num);font-weight:700;font-size:26px;margin-bottom:30px;position:relative;z-index:2;}
+.phase .card{height:338px;padding:28px 30px;}
+.phase .when{font-size:24px;font-weight:700;color:var(--deep);}
+.phase h4{font-size:32px;font-weight:900;margin:6px 0 10px;}
+.phase p{font-size:22px;line-height:1.5;color:var(--muted);}
+.phase .pay{position:absolute;left:30px;right:30px;bottom:26px;font-size:22px;font-weight:700;color:var(--deep);line-height:1.4;}
+.stats3{position:absolute;left:0;right:0;bottom:0;height:230px;display:grid;grid-template-columns:repeat(3,1fr);gap:29px;}
+.stats3 .card{padding:28px 44px;}
+.stats3 .num{font-size:56px;line-height:1.15;}
+.stats3 p{font-size:24px;margin-top:12px;}
+
+/* ---------- s8 ---------- */
+.decs{position:absolute;inset:0;display:grid;grid-template-columns:repeat(6,1fr);grid-template-rows:338px 331px;gap:30px 29px;}
+.dec{padding:36px 44px;}
+.dec.big{grid-column:span 3;}
+.dec.small{grid-column:span 2;}
+.dec .n{font-family:var(--num);font-weight:700;font-size:48px;line-height:1;}
+.dec h4{font-size:34px;font-weight:900;margin:24px 0 10px;}
+.dec.small h4{font-size:30px;}
+.dec p{font-size:24px;}
+.dec .imp{position:absolute;left:44px;bottom:36px;font-size:28px;font-weight:700;}
+
+/* ---------- s9 ---------- */
+.opt{position:absolute;left:0;top:0;width:850px;height:699px;padding:42px 44px;}
+.opt h4,.basis h4{font-size:32px;font-weight:900;margin-bottom:30px;}
+.orow{background:#fff;border-radius:20px;height:151px;margin-bottom:24px;display:grid;grid-template-columns:1fr 190px 190px;align-items:center;padding:0 36px;}
+.orow b{font-size:30px;display:block;}
+.orow small{font-size:24px;color:var(--muted);}
+.orow .bar{height:24px;border-radius:12px;}
+.orow .num{font-size:36px;text-align:right;color:var(--deep);}
+.basis{position:absolute;left:878px;top:0;right:0;height:699px;padding:42px 50px;}
+.basis ul{padding-left:30px;}
+.basis li{font-size:28px;line-height:1.6;margin-bottom:20px;}
+
+/* ---------- chrome ---------- */
+.ui{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:10;display:flex;align-items:center;gap:14px;padding:8px 14px;border-radius:999px;background:rgba(11,22,48,.88);box-shadow:0 6px 20px rgba(0,0,0,.25);color:#C9D6EA;font:500 13px/1 var(--cjk);opacity:.0;transition:opacity .3s ease;}
+body:hover .ui,.ui:focus-within{opacity:1;}
+.ui button{background:rgba(255,255,255,.1);border:0;color:#fff;width:34px;height:34px;border-radius:50%;cursor:pointer;font-size:16px;}
+.ui button:hover{background:var(--sky);}
+.dots{display:flex;gap:6px;}
+.dots button{width:10px;height:10px;padding:0;border-radius:50%;background:rgba(255,255,255,.3);}
+.dots button[aria-current="true"]{background:var(--sky);width:26px;border-radius:5px;}
+.ui .sp{flex:1;}
+.progress{position:fixed;left:0;top:0;height:4px;background:var(--sky);z-index:11;transition:width .5s ease;}
+.hintkeys{font-size:12px;color:#8FA3C4;}
+@media (prefers-reduced-motion: reduce){
+  .a,.bar,.draw{opacity:1!important;transform:none!important;stroke-dashoffset:0!important;animation:none!important;}
+  .slide,.slide.on{transition:none;}
+  .float,.spin,.pop{animation:none!important;}
+}
+@media print{
+  @page{size:1920px 1080px;margin:0;}
+  body{overflow:visible;background:#fff;}
+  .viewport{position:static;display:block;}
+  .stage{transform:none!important;width:1920px;height:auto;}
+  .slide{position:relative;opacity:1!important;visibility:visible!important;transform:none!important;width:1920px;height:1080px;break-after:page;border-radius:0;}
+  .a,.bar,.draw{opacity:1!important;transform:none!important;stroke-dashoffset:0!important;animation:none!important;}
+  .ui,.progress{display:none;}
+}
+</style>
+</head>
+<body>
+<div class="progress" id="progress"></div>
+<div class="viewport"><div class="stage" id="stage">
+
+<!-- 1 cover -->
+<section class="slide" aria-label="封面">
+  <div class="cover-main">
+    <svg class="court" viewBox="0 0 790 630" aria-hidden="true"><g fill="none" stroke="#6CC3F8" stroke-width="5"><path class="draw" pathLength="1" style="--d:.3s" d="M245 630V400h300v230"/><circle class="draw" pathLength="1" style="--d:.6s" cx="395" cy="400" r="95"/><path class="draw" pathLength="1" style="--d:.1s" d="M95 630V560a300 300 0 0 1 600 0v70"/><path class="draw" pathLength="1" style="--d:.9s" d="M345 630v-30h100v30"/><circle class="draw" pathLength="1" style="--d:1s" cx="395" cy="575" r="14"/></g></svg>
+    <div class="cover-eyebrow a" style="--d:.1s">職籃成軍計畫</div>
+    <h1 class="cover-title a" style="--d:.25s">第一年資金需求<br>與待決事項</h1>
+    <div class="cover-date a" style="--d:.45s">2026.12.16</div>
+  </div>
+  <div class="tile t1 a" style="--d:.2s"><div class="float"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46" fill="#0A6EBD"/><path d="M50 4v92M4 50h92M18 16c16 14 16 54 0 68M82 16c-16 14-16 54 0 68" stroke="#EAF6FE" stroke-width="5" fill="none"/></svg></div></div>
+  <div class="tile t2 a" style="--d:.35s"><div class="dot pop" style="--d:.7s;left:52px;top:108px;width:173px;height:173px;background:var(--sky)"></div></div>
+  <div class="tile t3 a" style="--d:.45s"><div class="dot pop" style="--d:.8s;left:30px;top:30px;width:216px;height:216px;background:#fff"></div><div class="dot pop" style="--d:.95s;left:102px;top:230px;width:115px;height:115px;background:var(--deep)"></div></div>
+</section>
+
+<!-- 2 summary -->
+<section class="slide" aria-label="總結">
+  <svg class="wm" viewBox="0 0 100 100" aria-hidden="true"><g fill="none" stroke="#EDF6FD" stroke-width="2.5" stroke-linecap="round"><circle cx="50" cy="50" r="46"/><path d="M50 4v92M4 50h92M19 15c15 12 15 58 0 70M81 15c-15 12-15 58 0 70"/></g></svg>
+  <div class="eyebrow a"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46" fill="#0A6EBD"/><path d="M50 4v92M4 50h92M18 16c16 14 16 54 0 68M82 16c-16 14-16 54 0 68" stroke="#fff" stroke-width="7" fill="none"/></svg>總結｜</div>
+  <h2 class="title a" style="--d:.08s">第一年需準備約 1 億 - 1.3 億元</h2>
+  <div class="body">
+    <div class="ver card c-tint a" style="left:0;--d:.2s">
+      <div class="lab">穩健版｜12 名本土＋3 名外籍</div>
+      <div class="big"><span class="num" style="color:var(--deep)" data-count="0.97–1.11">0.97–1.11</span><span>億元</span></div>
+      <div class="desc">最低：新竹市立體育館 9,742 萬<br>最高：臺北小巨蛋 1 億 1,099 萬</div>
+    </div>
+    <div class="ver card c-sky a" style="left:888px;--d:.32s">
+      <div class="lab">積極版｜15 名本土＋薪資上調</div>
+      <div class="big"><span class="num" data-count="1.15–1.29">1.15–1.29</span><span>億元</span></div>
+      <div class="desc">最低：新竹市立體育館 1 億 1,496 萬<br>最高：臺北小巨蛋 1 億 2,853 萬</div>
+    </div>
+    <div class="note2 card c-navy a" style="--d:.45s">
+      <div>兩個版本都已含 <b>10% 年度準備金</b>與 <b>10% 籌備準備金</b>。</div>
+      <div>尚未計入：<b>25 項待報價成本</b>、可退押金，以及選配的啦啦隊（330 萬–1,320 萬元）。</div>
+    </div>
+  </div>
+  <div class="foot"><span>資料來源：成本試算表 12/15 版，總覽頁；板橋體育館未報價，不列入比較</span><span class="pg">2</span></div>
+</section>
+
+<!-- 3 structure -->
+<section class="slide" aria-label="成本結構">
+  <svg class="wm" viewBox="0 0 100 100" aria-hidden="true"><g fill="none" stroke="#EDF6FD" stroke-width="2.5" stroke-linecap="round"><circle cx="50" cy="50" r="46"/><path d="M50 4v92M4 50h92M19 15c15 12 15 58 0 70M81 15c-15 12-15 58 0 70"/></g></svg>
+  <div class="eyebrow a"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46" fill="#0A6EBD"/><path d="M50 4v92M4 50h92M18 16c16 14 16 54 0 68M82 16c-16 14-16 54 0 68" stroke="#fff" stroke-width="7" fill="none"/></svg>成本結構｜</div>
+  <h2 class="title a" style="--d:.08s">七成七花在球員、教練與聯盟管理</h2>
+  <div class="body">
+    <div class="donut-card card c-tint a" style="--d:.15s">
+      <svg class="donut spin" viewBox="0 0 200 200" role="img" aria-label="年度共通成本環圈圖：球員與教練 45%、聯盟與管理 33%、訓練住宿差旅裝備 15%、行銷票務商業 6%、主場共同作業 2%" id="donut"></svg>
+      <div class="donut-center"><span class="num" data-count="8,221">8,221</span><span>萬元／年度共通</span></div>
+      <div class="legend" id="legend"><h4>依分類（不含場館費）</h4></div>
+    </div>
+    <div class="stat card c-navy a" style="top:0;--d:.3s"><div class="num" data-count="1,200 萬">1,200 萬</div><p>母集團後台占位：未拆用途 950 萬、營運人員法定成本 100 萬、保險 150 萬。需要母集團提供明細，才能確認有無重複計算。</p></div>
+    <div class="stat card c-sky a" style="top:364px;--d:.42s"><div class="num" data-count="1,200 萬">1,200 萬</div><p>PLG 聯盟營運費，暫按 3 期、每期 400 萬元。金額與付款日都是轉述，還沒有聯盟的書面確認。</p></div>
+  </div>
+  <div class="foot"><span>另有一次性籌備費 370 萬：識別與網站 100 萬、更衣室 150 萬、拍攝 50 萬、試辦 40 萬、辦公設備 30 萬</span><span class="pg">3</span></div>
+</section>
+
+<!-- 4 venues -->
+<section class="slide" aria-label="主場選擇">
+  <svg class="wm" viewBox="0 0 100 100" aria-hidden="true"><g fill="none" stroke="#EDF6FD" stroke-width="2.5" stroke-linecap="round"><circle cx="50" cy="50" r="46"/><path d="M50 4v92M4 50h92M19 15c15 12 15 58 0 70M81 15c-15 12-15 58 0 70"/></g></svg>
+  <div class="eyebrow a"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46" fill="#0A6EBD"/><path d="M50 4v92M4 50h92M18 16c16 14 16 54 0 68M82 16c-16 14-16 54 0 68" stroke="#fff" stroke-width="7" fill="none"/></svg>主場選擇｜</div>
+  <h2 class="title a" style="--d:.08s">選小巨蛋或新竹，第一年差 1,357 萬</h2>
+  <div class="body">
+    <div class="vt card c-tint a" style="--d:.15s">
+      <div class="vt-head"><span>主場館（15 個主場）</span><span style="text-align:right">每場場館費</span><span style="text-align:right">全季場館費</span><span class="lg">第一年資金準備<span><i style="background:var(--sky)"></i>穩健版</span><span><i style="background:var(--deep)"></i>積極版</span></span></div>
+      <div id="vrows"></div>
+    </div>
+    <div class="gap card c-navy a" style="--d:.5s"><div class="num" data-count="差 1,357 萬">差 1,357 萬</div><p>小巨蛋 vs 新竹市（穩健版）</p></div>
+    <div class="caution card c-mid a" style="--d:.6s"><span class="pill" style="background:var(--navy);color:#fff">注意</span><span>小巨蛋的每場費用含活動日 77.3 萬及佈置拆台日 22.6 萬。各館的超時、復原與取消費都還沒估；混合主場的分配也還沒決定。</span></div>
+  </div>
+  <div class="foot"><span>場館費以票房抽成試算：每場 2,000 張 × 800 元，這是比較場館用的假設，不是票房預測</span><span class="pg">4</span></div>
+</section>
+
+<!-- 5 versions -->
+<section class="slide" aria-label="穩健版與積極版">
+  <svg class="wm" viewBox="0 0 100 100" aria-hidden="true"><g fill="none" stroke="#EDF6FD" stroke-width="2.5" stroke-linecap="round"><circle cx="50" cy="50" r="46"/><path d="M50 4v92M4 50h92M19 15c15 12 15 58 0 70M81 15c-15 12-15 58 0 70"/></g></svg>
+  <div class="eyebrow a"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46" fill="#0A6EBD"/><path d="M50 4v92M4 50h92M18 16c16 14 16 54 0 68M82 16c-16 14-16 54 0 68" stroke="#fff" stroke-width="7" fill="none"/></svg>穩健版 vs 積極版｜</div>
+  <h2 class="title a" style="--d:.08s">積極版每年多 1,595 萬，九成來自球員薪資</h2>
+  <div class="body">
+    <div class="delta card c-deep a" style="--d:.15s">
+      <div class="num" data-count="+1,595">+1,595</div>
+      <div class="unit">萬元／年度核心支出</div>
+      <p>加上 10% 準備金後，第一年資金準備多約 1,755 萬元。差異只來自人數與薪資配置，場館與一次性費用兩版相同。</p>
+    </div>
+    <div class="drv card c-tint a" style="--d:.28s">
+      <div class="drv-head"><h4>各項增加金額（萬元）</h4><span class="pill" style="background:var(--navy);color:#fff">球員薪資占 85%</span></div>
+      <div id="drows"></div>
+      <div class="cap">本土：12 人 × 12 萬 → 15 人 × 15 萬／月<br>外籍：3 人合計 US$3.5 萬 → 5 萬／月 × 8 個月</div>
+    </div>
+  </div>
+  <div class="foot"><span>資料來源：試算表「假設與情境」頁；外籍薪資以匯率 32.5 換算</span><span class="pg">5</span></div>
+</section>
+
+<!-- 6 risks -->
+<section class="slide" aria-label="尚未計入的成本">
+  <svg class="wm" viewBox="0 0 100 100" aria-hidden="true"><g fill="none" stroke="#EDF6FD" stroke-width="2.5" stroke-linecap="round"><circle cx="50" cy="50" r="46"/><path d="M50 4v92M4 50h92M19 15c15 12 15 58 0 70M81 15c-15 12-15 58 0 70"/></g></svg>
+  <div class="eyebrow a"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46" fill="#0A6EBD"/><path d="M50 4v92M4 50h92M18 16c16 14 16 54 0 68M82 16c-16 14-16 54 0 68" stroke="#fff" stroke-width="7" fill="none"/></svg>尚未計入的成本｜</div>
+  <h2 class="title a" style="--d:.08s">25 項待報價成本，以下六項影響最大</h2>
+  <div class="body"><div class="risks" id="risks"></div></div>
+  <div class="foot"><span>完整清單見試算表「待確認」頁；金額空白代表還沒估，不代表零成本</span><span class="pg">6</span></div>
+</section>
+
+<!-- 7 timeline -->
+<section class="slide" aria-label="付款時間軸">
+  <svg class="wm" viewBox="0 0 100 100" aria-hidden="true"><g fill="none" stroke="#EDF6FD" stroke-width="2.5" stroke-linecap="round"><circle cx="50" cy="50" r="46"/><path d="M50 4v92M4 50h92M19 15c15 12 15 58 0 70M81 15c-15 12-15 58 0 70"/></g></svg>
+  <div class="eyebrow a"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46" fill="#0A6EBD"/><path d="M50 4v92M4 50h92M18 16c16 14 16 54 0 68M82 16c-16 14-16 54 0 68" stroke="#fff" stroke-width="7" fill="none"/></svg>付款時間軸｜</div>
+  <h2 class="title a" style="--d:.08s">開季前 18 個月起陸續付款</h2>
+  <div class="body">
+    <div class="track"><div class="bar" style="--d:.2s"></div></div>
+    <div class="phases" id="phases"></div>
+    <div class="stats3">
+      <div class="card c-navy a" style="--d:.9s"><div class="num" data-count="685 萬">685 萬</div><p style="color:var(--mid)">賽季中每月平均支出（年度共通 ÷ 12）</p></div>
+      <div class="card c-deep a" style="--d:1s"><div class="num">9.8 萬＋場館費</div><p style="color:var(--mid)">每個主場日的共同作業成本</p></div>
+      <div class="card c-sky a" style="--d:1.1s"><div class="num" data-count="15.3 萬">15.3 萬</div><p>每趟客場差旅，29 人</p></div>
+    </div>
+  </div>
+  <div class="foot"><span>T 代表開季月份；聯盟三期的付款日都還沒有書面確認</span><span class="pg">7</span></div>
+</section>
+
+<!-- 8 decisions -->
+<section class="slide" aria-label="請母集團決定">
+  <svg class="wm" viewBox="0 0 100 100" aria-hidden="true"><g fill="none" stroke="#EDF6FD" stroke-width="2.5" stroke-linecap="round"><circle cx="50" cy="50" r="46"/><path d="M50 4v92M4 50h92M19 15c15 12 15 58 0 70M81 15c-15 12-15 58 0 70"/></g></svg>
+  <div class="eyebrow a"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46" fill="#0A6EBD"/><path d="M50 4v92M4 50h92M18 16c16 14 16 54 0 68M82 16c-16 14-16 54 0 68" stroke="#fff" stroke-width="7" fill="none"/></svg>請母集團決定｜</div>
+  <h2 class="title a" style="--d:.08s">五件事決定後，預算才能定案</h2>
+  <div class="body"><div class="decs" id="decs"></div></div>
+  <div class="foot"><span>第 4 項以穩健版、新竹市立體育館估算</span><span class="pg">8</span></div>
+</section>
+
+<!-- 9 appendix -->
+<section class="slide" aria-label="附錄">
+  <svg class="wm" viewBox="0 0 100 100" aria-hidden="true"><g fill="none" stroke="#EDF6FD" stroke-width="2.5" stroke-linecap="round"><circle cx="50" cy="50" r="46"/><path d="M50 4v92M4 50h92M19 15c15 12 15 58 0 70M81 15c-15 12-15 58 0 70"/></g></svg>
+  <div class="eyebrow a"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46" fill="#0A6EBD"/><path d="M50 4v92M4 50h92M18 16c16 14 16 54 0 68M82 16c-16 14-16 54 0 68" stroke="#fff" stroke-width="7" fill="none"/></svg>附錄｜</div>
+  <h2 class="title a" style="--d:.08s">選配方案與估算口徑</h2>
+  <div class="body">
+    <div class="opt card c-tint a" style="--d:.15s"><h4>啦啦隊與 IP 選配（含 10% 準備金）</h4><div id="orows"></div></div>
+    <div class="basis card c-mid a" style="--d:.3s"><h4>估算口徑</h4>
+      <ul>
+        <li>主場場次暫用 2026–27 的 15 場，2027–28 實際場次尚未公告。</li>
+        <li>準備金是緩衝假設，不是一定會花掉的支出。</li>
+        <li>可退押金列為現金占用，不計入費用總額。</li>
+        <li>新莊體育館場館費已修正原試算表的重複計算，數字改為 493 萬。</li>
+        <li>板橋體育館尚未報價，不列入高低端比較。</li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot"><span>資料來源：成本試算表 12/15 版；PLG 2026-10-16 規章；各場館公開收費標準</span><span class="pg">9</span></div>
+</section>
+
+</div></div>
+
+<nav class="ui" aria-label="簡報控制">
+  <button type="button" id="prevBtn" aria-label="上一頁">‹</button>
+  <span id="counter" class="num">1 / 9</span>
+  <button type="button" id="nextBtn" aria-label="下一頁">›</button>
+  <div class="dots" id="dots"></div>
+    <span class="hintkeys">← → 換頁　F 全螢幕</span>
+  <button type="button" id="fsBtn" aria-label="全螢幕">⛶</button>
+</nav>
+
+<script>
+const $ = (id) => document.getElementById(id);
+const h = (html) => { const t = document.createElement('template'); t.innerHTML = html.trim(); return t.content; };
+
+/* donut */
+(() => {
+  const cats = [['球員與教練', 3666, '#16305C'], ['聯盟與管理', 2712, '#0A6EBD'], ['訓練住宿差旅裝備', 1225, '#3AAEF5'], ['行銷票務商業', 472, '#7CC8F8'], ['主場共同作業', 146, '#BFE3FB']];
+  const total = 8221, r = 69, C = 2 * Math.PI * r;
+  let acc = 0, svg = '';
+  cats.forEach(([, v, c], i) => {
+    const len = v / total * C;
+    svg += `<circle cx="100" cy="100" r="${r}" stroke="${c}" stroke-dasharray="${len - 1.2} ${C}" stroke-dashoffset="${-acc}" transform="rotate(-90 100 100)"/>`;
+    acc += len;
+  });
+  $('donut').innerHTML = svg;
+  cats.forEach(([n, v, c], i) => {
+    $('legend').appendChild(h(`<div class="lrow a" style="--d:${.45 + i * .08}s"><i style="background:${c}"></i><div><b>${n}</b><small>${v.toLocaleString('en-US')} 萬</small></div><span class="num">${Math.round(v / total * 100)}%</span></div>`));
+  });
+})();
+
+/* venue rows */
+(() => {
+  const rows = [['新竹市立體育館', '17.7 萬', '265 萬', 9742, 11496, '最低'], ['新竹縣體育館', '20.3 萬', '305 萬', 9785, 11540], ['新北新莊體育館', '32.9 萬', '493 萬', 9993, 11748], ['臺北小巨蛋', '99.9 萬', '1,499 萬', 11099, 12853, '最高'], ['新北板橋體育館', '尚未報價', '—', null, null]];
+  const max = 12853;
+  rows.forEach(([nm, per, fee, s, a, tag], i) => {
+    const d = .3 + i * .08;
+    const tagH = tag ? `<span class="pill tagp" style="background:${tag === '最低' ? 'var(--mid)' : 'var(--navy)'};color:${tag === '最低' ? 'var(--deep)' : '#fff'}">${tag}</span>` : '';
+    const bars = s == null ? '<span style="font-size:22px">待報價後比較</span>' :
+      `<div class="bars2"><div class="bline"><div class="bar" style="width:${s / max * 74}%;background:var(--sky);--d:${d + .2}s"></div><span class="num">${s.toLocaleString('en-US')} 萬</span></div><div class="bline"><div class="bar" style="width:${a / max * 74}%;background:var(--deep);--d:${d + .3}s"></div><span class="num">${a.toLocaleString('en-US')} 萬</span></div></div>`;
+    $('vrows').appendChild(h(`<div class="vt-row a ${s == null ? 'muted' : ''}" style="--d:${d}s"><span class="nm">${nm}${tagH}</span><span class="r num">${per}</span><span class="r num">${fee}</span>${bars}</div>`));
+  });
+})();
+
+/* driver rows */
+(() => {
+  const rows = [['本土球員薪資', 972], ['外籍球員薪資', 390], ['簽約金與獎金', 100], ['本土球員住房', 83], ['醫療復健', 30], ['客場差旅', 20]];
+  rows.forEach(([n, v], i) => {
+    $('drows').appendChild(h(`<div class="drow"><span>${n}</span><div class="dtrack"><div class="bar" style="width:${v / 972 * 80}%;min-width:6px;background:${i < 2 ? 'var(--deep)' : 'var(--sky)'};--d:${.45 + i * .08}s"></div><span class="num a" style="--d:${.8 + i * .08}s">+${v}</span></div></div>`));
+  });
+})();
+
+/* risks */
+(() => {
+  const risks = [['高', '管理層薪資', '總經理與副總兼領隊的薪資還沒估，也要先確認是否已含在 950 萬後台費裡。'], ['高', '球員與教練的雇主法定成本', '勞健保、勞退要依合約型態逐人核算，不能直接套 12%，也可能和 100 萬占位重疊。'], ['高', '三年現金流', '還沒建模。只看第一年，看不出籌備期加首季的資金峰值。'], ['中', '季後賽、延賽與罰款', '目前只估 15 場例行賽。季後賽的場租、差旅、獎金都要另外準備。'], ['中', '外籍球員聘僱行政', '工作許可、翻譯、搬遷、接機、經紀費都還沒估，現有機票額度不含這些。'], ['中', '押金與保證金', '場館和住房押金可以退回，不算費用，但在退回之前會占用現金。']];
+  risks.forEach(([lv, t, d], i) => {
+    const hi = lv === '高';
+    $('risks').appendChild(h(`<div class="risk card ${hi ? 'c-sky' : 'c-tint'} a" style="--d:${.15 + i * .09}s"><span class="pill" style="background:${hi ? 'var(--navy)' : '#fff'};color:${hi ? '#fff' : 'var(--deep)'}">影響：${lv}</span><h4>${t}</h4><p>${d}</p></div>`));
+  });
+})();
+
+/* phases */
+(() => {
+  const ph = [['T-18 至 T-12', '啟動與核准', '公司變更登記、加盟文件、保留場館檔期', '聯盟首期約 400 萬'], ['T-12 至 T-9', '組織與招商', '管理層到職、識別與網站第一期、招募準備', '識別網站 100 萬'], ['T-9 至 T-6', '簽約與設施', '教練與球員簽約、工作許可、更衣室工程', '聯盟第 2 期、<br>更衣室 150 萬'], ['T-6 至 T-3', '陣容與採購', '球員住房、外籍機票、裝備服裝、體檢', '聯盟第 3 期約 400 萬'], ['T-3 至開季', '驗收與宣傳', '開季拍攝、試辦驗收、票務宣傳', '試辦與拍攝 90 萬、<br>主場押金']];
+  ph.forEach(([w, t, d, pay], i) => {
+    const even = i % 2 === 0;
+    $('phases').appendChild(h(`<div class="phase"><div class="stepdot pop" style="--d:${.3 + i * .18}s;background:${even ? 'var(--deep)' : 'var(--sky)'};color:${even ? '#fff' : 'var(--ink)'}">${String(i + 1).padStart(2, '0')}</div><div class="card c-tint a" style="--d:${.4 + i * .1}s"><div class="when">${w}</div><h4>${t}</h4><p>${d}</p><div class="pay">${pay}</div></div></div>`));
+  });
+})();
+
+/* decisions */
+(() => {
+  const ds = [['01', '核定版本與資金上限', '穩健版或積極版，或兩者之間的球員配置', '差約 1,755 萬'], ['02', '主場館方向', '單一主場或混合主場；混合要定 15 場的分配', '差最多 1,357 萬'], ['03', '提供 1,200 萬後台費明細', '確認是否已含管理層薪資、保險與法定成本', '避免重複計算'], ['04', '準備金比例', '目前年度與籌備準備金都抓 10%', '每 5% 約 440 萬'], ['05', '啦啦隊與 IP 是否納入', '目前列為選配，不在核心預算內', '330–1,320 萬']];
+  ds.forEach(([n, t, d, imp], i) => {
+    const cls = i === 0 ? 'c-navy' : i === 1 ? 'c-sky' : 'c-tint';
+    const nc = i === 0 ? 'var(--sky)' : i === 1 ? 'var(--navy)' : 'var(--deep)';
+    const sub = i === 0 ? 'var(--mid)' : i === 1 ? 'var(--ink)' : 'var(--muted)';
+    $('decs').appendChild(h(`<div class="dec card ${cls} ${i < 2 ? 'big' : 'small'} a" style="--d:${.15 + i * .1}s"><div class="n" style="color:${nc}">${n}</div><h4>${t}</h4><p style="color:${sub}">${d}</p><div class="imp" style="color:${nc}">${imp}</div></div>`));
+  });
+})();
+
+/* options */
+(() => {
+  const os = [['小型起步', '8 人 × 8 個月', 330], ['中型自營', '12 人 × 10 個月', 715], ['大型自營', '16 人 × 10 個月', 1320]];
+  os.forEach(([n, c, v], i) => {
+    $('orows').appendChild(h(`<div class="orow a" style="--d:${.3 + i * .1}s"><div><b>${n}</b><small>${c}</small></div><div><div class="bar" style="width:${v / 1320 * 100}%;background:${i === 2 ? 'var(--deep)' : 'var(--sky)'};--d:${.5 + i * .1}s"></div></div><span class="num">${v.toLocaleString('en-US')} 萬</span></div>`));
+  });
+})();
+
+/* ---------- player ---------- */
+const slides = [...document.querySelectorAll('.slide')];
+const stage = $('stage');
+let cur = 0;
+function fit() {
+  const s = Math.min(window.innerWidth / 1920, window.innerHeight / 1080) * 0.98;
+  stage.style.transform = `scale(${s})`;
+}
+const REDUCED = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+function countUp(el) {
+  const raw = el.dataset.count;
+  const m = raw.match(/[\d,.]+/g);
+  if (!m || REDUCED) return;
+  const nums = m.map((x) => ({s: x, v: parseFloat(x.replace(/,/g, '')), dec: (x.split('.')[1] || '').length, comma: x.includes(',')}));
+  const t0 = performance.now(), dur = 1100;
+  const step = (now) => {
+    const p = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - p, 3);
+    let i = 0;
+    el.textContent = raw.replace(/[\d,.]+/g, () => {
+      const n = nums[i++], v = n.v * e;
+      return n.comma ? Math.round(v).toLocaleString('en-US') : v.toFixed(n.dec);
+    });
+    if (p < 1) requestAnimationFrame(step); else el.textContent = raw;
+  };
+  requestAnimationFrame(step);
+}
+const dots = $('dots');
+slides.forEach((s, i) => { const b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-label', `第 ${i + 1} 頁：${s.getAttribute('aria-label')}`); b.addEventListener('click', () => show(i)); dots.appendChild(b); });
+function show(i) {
+  i = Math.max(0, Math.min(slides.length - 1, i));
+  slides.forEach((s, k) => { s.classList.toggle('on', k === i); s.classList.toggle('prev', k < i); s.setAttribute('aria-hidden', k !== i); });
+  // restart animations
+  const s = slides[i];
+  s.querySelectorAll('.a,.bar,.draw,.pop,.spin').forEach((el) => { el.style.animation = 'none'; void el.offsetWidth; el.style.animation = ''; });
+  s.querySelectorAll('[data-count]').forEach((el) => setTimeout(() => countUp(el), 250));
+  cur = i;
+  $('counter').textContent = `${i + 1} / ${slides.length}`;
+  $('progress').style.width = ((i + 1) / slides.length * 100) + '%';
+  [...dots.children].forEach((b, k) => b.setAttribute('aria-current', k === i));
+  if (history.replaceState) history.replaceState(null, '', '#' + (i + 1));
+}
+document.addEventListener('keydown', (e) => {
+  if (['ArrowRight', 'PageDown', ' ', 'Enter'].includes(e.key)) { e.preventDefault(); show(cur + 1); }
+  else if (['ArrowLeft', 'PageUp', 'Backspace'].includes(e.key)) { e.preventDefault(); show(cur - 1); }
+  else if (e.key === 'Home') show(0);
+  else if (e.key === 'End') show(slides.length - 1);
+  else if (e.key === 'f' || e.key === 'F') toggleFs();
+});
+function toggleFs() { if (!document.fullscreenElement) document.documentElement.requestFullscreen && document.documentElement.requestFullscreen(); else document.exitFullscreen(); }
+$('prevBtn').addEventListener('click', () => show(cur - 1));
+$('nextBtn').addEventListener('click', () => show(cur + 1));
+$('fsBtn').addEventListener('click', toggleFs);
+document.querySelector('.viewport').addEventListener('click', (e) => { if (e.target.closest('button,a')) return; (e.clientX > window.innerWidth / 2) ? show(cur + 1) : show(cur - 1); });
+let tx = null;
+window.addEventListener('touchstart', (e) => { tx = e.touches[0].clientX; }, {passive: true});
+window.addEventListener('touchend', (e) => { if (tx == null) return; const dx = e.changedTouches[0].clientX - tx; if (Math.abs(dx) > 40) show(cur + (dx < 0 ? 1 : -1)); tx = null; });
+window.addEventListener('resize', fit);
+fit();
+const start = parseInt((location.hash || '').slice(1), 10);
+show(isFinite(start) ? start - 1 : 0);
+</script>
+</body>
+</html>
